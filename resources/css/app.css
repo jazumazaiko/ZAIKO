@@ -2,7 +2,57 @@
 @tailwind components;
 @tailwind utilities;
 
+/* -------------------------------------------------------------------------
+ | Tailwind content sources (v4 syntax, already present in your file)
+ * ---------------------------------------------------------------------- */
 @source "../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php";
 @source "../../storage/framework/views/*.php";
 @source "../**/*.blade.php";
 @source "../**/*.js";
+@source "../../config/theme.php";
+@source "../../app/**/*.php";
+
+/* -------------------------------------------------------------------------
+ | Tailwind v4 dark-mode variant.
+ | Uncomment the line below and remove `darkMode: 'class'` from
+ | tailwind.config.js if you are running Tailwind v4 without a JS config.
+ * ---------------------------------------------------------------------- */
+/* @custom-variant dark (&:where(.dark, .dark *)); */
+
+/* -------------------------------------------------------------------------
+ | Design tokens — override from a <style> block or a theme partial to
+ | re-skin the whole app without touching components.
+ * ---------------------------------------------------------------------- */
+:root {
+    --brand-primary: 79 70 229;      /* indigo-600 */
+    --brand-secondary: 100 116 139;  /* slate-500  */
+}
+
+@layer base {
+    /* Alpine: hide elements until the framework boots. */
+    [x-cloak] {
+        display: none !important;
+    }
+
+    html {
+        scroll-behavior: smooth;
+    }
+
+    /* A single, consistent focus treatment across every component. */
+    :focus-visible {
+        outline: 2px solid rgb(var(--brand-primary));
+        outline-offset: 2px;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        html {
+            scroll-behavior: auto;
+        }
+        *,
+        *::before,
+        *::after {
+            animation-duration: 0.01ms !important;
+            transition-duration: 0.01ms !important;
+        }
+    }
+}
